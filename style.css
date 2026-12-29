@@ -14,6 +14,7 @@ button,a{font:inherit;color:inherit}
 .open #panel{opacity:1;visibility:visible}
 #panel h2{font-size:clamp(38px,5.4vw,76px);font-weight:800;line-height:1;letter-spacing:-.035em}
 #panel .what{font-size:clamp(17px,1.6vw,22px);line-height:1.4;margin:16px 0 26px}
+#panel ul{list-style:none;margin:14px 0 0;padding:0}#panel ul:empty{display:none}#panel li{font-size:clamp(15px,1.5vw,20px);line-height:1.45;margin:7px 0;font-weight:500}
 #panel dl{display:flex;flex-wrap:wrap;gap:22px 34px}#panel dt{font-size:14px;max-width:130px;line-height:1.35}#panel dd{font-size:clamp(26px,2.8vw,38px);font-weight:700;letter-spacing:-.02em}
 #panel dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 #panel nav{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
@@ -25,6 +26,9 @@ button,a{font:inherit;color:inherit}
 #sit{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);transition:opacity .3s}.moved #sit{opacity:0;pointer-events:none}.white .tag{opacity:0}.white.seated .tag,.tag.on{opacity:1}.open .tag,.white.seated.open .tag{opacity:0}.btn.sr:focus-visible{clip-path:none;width:auto;height:auto;left:24px;top:20px}
 #fallback{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(12,2,3,.92);color:#ffe9e6;text-align:center;padding:24px}
 #fallback[hidden]{display:none}
+#loading{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(20,4,6,.72);color:#fff;border-radius:6px;padding:8px 14px;font-size:14px;pointer-events:none;z-index:4}
+#loading a{pointer-events:auto}
+#loading[hidden]{display:none}
 #fallback p{font-size:20px;max-width:30ch}
 #nojs{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#d8cfc7;color:#241a16;text-align:center;padding:24px}
 #nojs p{font-size:20px;max-width:30ch}

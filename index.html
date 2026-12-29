@@ -10,17 +10,19 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=block">
 <link rel="stylesheet" href="style.css">
 <script>
-window.__deskFail=function(){clearTimeout(window.__deskTimer);var f=document.getElementById('fallback');if(f)f.hidden=false};
-window.__deskTimer=setTimeout(function(){if(!window.__deskOK)window.__deskFail()},4000);
+window.__deskStart=function(){window.__deskStarted=1;clearTimeout(window.__deskTimer);var l=document.getElementById('loading');if(l)l.hidden=true;var f=document.getElementById('fallback');if(f)f.hidden=true};
+window.__deskFail=function(){clearTimeout(window.__deskTimer);var l=document.getElementById('loading');if(l)l.hidden=true;var f=document.getElementById('fallback');if(f)f.hidden=false};
+window.__deskTimer=setTimeout(function(){if(!window.__deskStarted)window.__deskFail()},20000);
 </script>
 </head><body><div id="scroll" tabindex="0" aria-label="Scroll to sit down at the desk"><div id="track"><main id="stage"><h1 class="sr">Red Dumalagan. I build with AI, and I finish.</h1>
 <button id="home" aria-label="Back to the top"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><path fill="#ff3c78" d="M1 0H332A166.8 166.8 0 0 1 332 333.6H499V500H334A166 166 0 0 1 168 334V498H1V333A166 166 0 0 1 167 167H1Z"/><path fill="#222" d="M338.500 45A122.700 122.700 0 0 1 338.500 290.400Z"/></svg></button>
 <div class="bar"><a class="btn" href="text.html">Text version</a><button class="btn" id="lamp" aria-pressed="false">Turn on the red light</button></div>
 <button class="btn" id="sit">Scroll to sit down</button>
-<section id="panel" aria-live="polite"><h2></h2><p class="what"></p><dl></dl><nav><button class="btn" id="next">Next project</button><button class="btn" id="back">Put it back</button><span id="plinks"></span></nav></section>
+<div id="loading"><span>Setting up the desk</span><a class="btn" href="text.html">Text version</a></div>
+<section id="panel" aria-live="polite"><h2></h2><ul id="plist"></ul><p class="what"></p><dl></dl><nav><button class="btn" id="next">Next project</button><button class="btn" id="back">Put it back</button><span id="plinks"></span></nav></section>
 <div id="fallback" hidden><p>The 3D desk could not start in this browser.</p><a class="btn" href="text.html">Continue to the text version</a></div>
 </main></div></div>
 <noscript><div id="nojs"><p>This site uses JavaScript for a 3D desk.</p><a class="btn" href="text.html">Continue to the text version</a></div></noscript>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="scene.js"></script>
+<script type="module">try{await import('./scene.js')}catch(e){window.__deskFail()}</script>
 </body></html>
