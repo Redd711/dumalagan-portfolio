@@ -116,8 +116,11 @@ button,a{font:inherit;color:inherit}
 #stage:not(.lit) #sit{opacity:0}
 
 /* small screens: the browser fills the width, tabs shrink to icons and only the open one keeps its name */
-.slim{border-radius:8px!important}.slim .tools,.slim .tabs>svg,.slim .tabs .ib{display:none}.slim .tabs{height:58px;padding:7px 10px;gap:4px;justify-content:space-between}.slim .world{top:58px}.slim .thumb{right:2px;width:4px}
+.slim{border-radius:0!important}.slim .tools,.slim .tabs>svg,.slim .tabs .ib{display:none}.slim .tabs{height:58px;padding:7px 10px;gap:4px;justify-content:space-between}.slim .world{top:58px}.slim .thumb{right:2px;width:4px}
 .slim .tab{flex:0 0 46px;height:44px;padding:0;gap:9px;justify-content:center;border-radius:12px;font-size:16px;white-space:nowrap}.slim .tab span{position:absolute;opacity:0;pointer-events:none}.slim .tab[aria-pressed=true]{flex:1 1 auto;max-width:240px}.slim .tab[aria-pressed=true] span{position:static;opacity:1}.slim .tab::before{display:none}
 .lap:has(.slim) :is(.arrow,#back){top:auto;bottom:22px;margin:0;color:#fff;background:#222;border-radius:8px;width:52px;height:52px;padding:14px}.lap:has(.slim) #back{left:18px}.lap:has(.slim) #next{right:18px}.lap:has(.slim) #prev{left:auto;right:78px}
 .lap:has(.slim) :is(.arrow,#back) svg{height:24px}@media(orientation:landscape){.lap:has(.slim) #prev{right:18px;bottom:84px}}
 @media(max-width:380px){.slim .tabs{padding:7px 6px;gap:2px}.slim .tab{flex-basis:36px;font-size:15px;gap:7px}}
+/* the tilted screen leaves hairline gaps between bars: back them with the bar colors, not the page color */
+#desk{background-image:linear-gradient(#1b1b1b 50px,#383838 50px 113px,transparent 113px)}#desk.slim{background-image:linear-gradient(#1b1b1b 50px,transparent 50px)}
+.tab[aria-pressed=true]::after{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:12px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 11.500px,#383838 12px) 0 0/12px 12px no-repeat,radial-gradient(circle at 100% 0,transparent 11.500px,#383838 12px) 100% 0/12px 12px no-repeat}.slim .tab::after{display:none}
